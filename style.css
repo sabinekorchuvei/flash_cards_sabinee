@@ -1,0 +1,106 @@
+/* Reset Básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #0d1117;
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* Layout Flexível do Container */
+#container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2rem;
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Estrutura 3D do Cartão */
+.cartao {
+    width: 280px;
+    height: 200px;
+    perspective: 1000px; /* Cria a sensação de profundidade 3D */
+}
+
+.cartao__conteudo {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    text-align: center;
+    transition: transform 0.6s ease-in-out;
+    transform-style: preserve-3d;
+    cursor: pointer;
+}
+
+/* Animação ao passar o mouse */
+.cartao:hover .cartao__conteudo {
+    transform: rotateY(180deg);
+}
+
+/* Estilo das Faces do Cartão */
+.cartao__conteudo__pergunta,
+.cartao__conteudo__resposta {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden; /* Esconde a face oposta */
+    border-radius: 12px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* Face da Pergunta (Frente) */
+.cartao__conteudo__pergunta {
+    background-color: #161b22;
+    border: 2px solid #30363d;
+}
+
+.cartao__conteudo__pergunta h3 {
+    color: #58a6ff;
+    font-size: 0.9rem;
+    margin-bottom: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.cartao__conteudo__pergunta p {
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+/* Face da Resposta (Verso) */
+.cartao__conteudo__resposta {
+    background-color: #21262d;
+    border: 2px solid #58a6ff;
+    transform: rotateY(180deg); /* Inicia rotacionado */
+}
+
+.cartao__conteudo__resposta p {
+    font-size: 0.95rem;
+    line-height: 1.4;
+    color: #c9d1d9;
+}
+
+/* Rodapé */
+footer {
+    text-align: center;
+    padding: 1rem;
+    background-color: #161b22;
+    font-size: 0.85rem;
+    color: #8b949e;
+}
